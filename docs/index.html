@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore how classroom participation and grade bands vary by attendance, parental satisfaction, and subject in the xAPI student dataset.">
+<title>Student Participation and Performance Explorer</title>
+<style>
+:root{color-scheme:light;--text:#172720;--muted:#4e6559;--green:#17694e;--dark:#18392f;--pale:#edf5ed;--paper:#fffefa;--line:#cedbd1;--low:#bf724e;--middle:#b7c999;--high:#207e5e;--focus:#934521}
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:var(--text);font:16px/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button,select,input{font:inherit}button,select{border:1px solid #afc0b6;background:var(--paper);color:var(--text);border-radius:8px;padding:6px 11px;min-height:42px}button{cursor:pointer}button:hover{background:#e2efe5}button:disabled{opacity:.56;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.wrap{width:min(1140px,calc(100% - 44px));margin:auto}.top{border-bottom:1px solid var(--line);background:var(--paper)}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0}.top strong{font-size:.92rem}.top nav{display:flex;gap:13px;flex-wrap:wrap;justify-content:flex-end;font-size:.85rem}.hero{background:var(--dark);color:#fbfff9}.hero .wrap{padding:25px 0 22px}.hero h1{font:500 clamp(2.1rem,4.9vw,4.1rem)/1.02 Georgia,serif;letter-spacing:-.043em;margin:0}.hero p{max-width:710px;margin:10px 0 0;color:#e5f1e6}
+main.wrap{padding:15px 0 26px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 15px}.filters label,.slider label{color:var(--muted);font-size:.81rem}.filters select{width:100%;display:block;margin-top:3px;font-size:.93rem}.replay{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 15px;background:#f0f5ee;border-block:1px solid var(--line)}.replay button{font-size:.9rem}.primary{font-weight:700;background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#10513d}.slider{flex:1 1 200px;min-width:120px;padding:0 6px}.slider input{display:block;width:100%;margin:2px 0 0;accent-color:var(--green)}.slider output{color:var(--text);font-weight:750}.summary{display:flex;padding:10px 15px;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);flex-wrap:wrap}.summary h2,.stat-head h2{font:500 clamp(1.45rem,3.2vw,2rem)/1.15 Georgia,serif;margin:0}.summary span,.note,.stat-head p{color:var(--muted);font-size:.87rem}.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 15px}.group{min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfdf7}.group-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}.group h3{font:500 1.3rem Georgia,serif;margin:0}.group-head span,.measure-label,.key,.stat-name{font-size:.82rem;color:var(--muted)}
+.measure{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px}.measure strong{color:#124f3c;font-size:1.55rem;line-height:1.05;font-variant-numeric:tabular-nums}.track{height:8px;border-radius:8px;overflow:hidden;background:#e0ebe0}.fill{height:100%;background:var(--green);transition:width .32s ease}.axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin:1px 0 10px}.grade-title{font-size:.85rem;font-weight:700;margin:4px 0 6px}.grade{display:grid;grid-template-columns:repeat(auto-fill,7px);grid-auto-rows:7px;gap:3px;align-content:start;min-height:40px}.dot{width:7px;height:7px;border-radius:50%;animation:appear .3s ease both}@keyframes appear{from{opacity:.3;transform:scale(.62)}to{opacity:1;transform:scale(1)}}.low{background:var(--low)}.middle{background:var(--middle)}.high{background:var(--high)}.key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.key strong{color:var(--text);font-variant-numeric:tabular-nums}.empty{grid-column:1/-1;font-size:.84rem;color:var(--muted)}.note{margin:0;padding:0 15px 11px}.stat-head{padding:11px 15px 5px}.stat-head p{margin:4px 0 0}.tablewrap{overflow-x:auto;padding:0 15px 11px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:6px 8px}th{color:var(--muted);font-size:.81rem}td{font-size:.9rem}footer{padding:0 3px;color:var(--muted);font-size:.87rem}footer p{margin:4px 0}
+@media(max-width:650px){.wrap{width:calc(100% - 22px)}.top nav{gap:4px 9px}.top strong{font-size:.82rem}.top a{font-size:.8rem}.hero .wrap{padding:17px 0}.hero p{font-size:.91rem}.filters{grid-template-columns:1fr 1fr;padding:9px;gap:8px}.replay{padding:7px 9px}.replay button{padding:5px 8px}.slider{flex-basis:100%;padding:0}.summary,.stat-head{padding:9px}.groups{grid-template-columns:1fr;padding:9px;gap:8px}.group{padding:9px}.tablewrap{padding:0 9px 9px}.note{padding:0 9px 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><strong>Student Outcomes Explorer</strong><nav aria-label="Project resources">
+<a href="https://github.com/AbdurRahman04/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance/blob/main/Project%20experiment%20report.pdf">Report</a>
+<a href="https://www.kaggle.com/datasets/aljarah/xAPI-Edu-Data">Dataset</a>
+<a href="https://colab.research.google.com/github/AbdurRahman04/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance/blob/main/Student_Performance_Analysis.ipynb">Colab</a>
+</nav></div></header>
+<section class="hero"><div class="wrap"><h1>Who participates more in class?</h1>
+<p>Explore 480 student records. Replay the subjects to compare raised hands and grade bands by attendance, parental satisfaction, or the dataset’s recorded gender categories.</p>
+</div></section>
+<main class="wrap">
+<section class="panel" aria-labelledby="comparisonTitle">
+<div class="filters">
+<label>Subject<select id="subject"></select></label>
+<label>Recorded gender<select id="gender"><option value="">All recorded genders</option><option value="F">Female</option><option value="M">Male</option></select></label>
+<label>Parent school satisfaction<select id="satisfaction"><option value="">All satisfaction levels</option><option value="Good">Good</option><option value="Bad">Bad</option></select></label>
+<label>Compare groups by<select id="comparison"><option value="3">Absence category</option><option value="2">Parent satisfaction</option><option value="1">Recorded gender</option></select></label>
+</div>
+<div class="replay">
+<button class="primary" id="play" type="button">Replay subjects</button>
+<button id="reset" type="button">All subjects</button>
+<button id="next" type="button">Next subject</button>
+<div class="slider"><label for="seek">Subject selection <output id="seekLabel"></output></label><input id="seek" type="range" min="0" step="1"></div>
+</div>
+<div class="summary"><h2 id="comparisonTitle"></h2><span id="cohortCount"></span></div>
+<div class="groups">
+<article class="group" id="group0"></article><article class="group" id="group1"></article>
+</div>
+<p class="note" id="difference"></p>
+</section>
+<section class="panel" aria-labelledby="anovaTitle">
+<div class="stat-head"><h2 id="anovaTitle">Reproduced ANOVA</h2><p>Outcome is recorded raised hands. Results use all 480 records and the report’s factor order, regardless of the filters above.</p></div>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Factor</th><th scope="col">Degrees of freedom</th><th scope="col">F statistic</th><th scope="col">p value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Parent school satisfaction</th><td>1</td><td>64.879</td><td>6.75 × 10⁻¹⁵</td></tr>
+<tr><th scope="row">Absence category</th><td>1</td><td>121.706</td><td>&lt; 2 × 10⁻¹⁶</td></tr>
+<tr><th scope="row">Subject</th><td>11</td><td>7.567</td><td>4.90 × 10⁻¹²</td></tr>
+<tr><th scope="row">Recorded gender</th><td>1</td><td>0.625</td><td>0.430</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Sequential sums of squares depend on factor order. The dataset is observational, so these comparisons describe associations.</p>
+</section>
+<footer><p>The xAPI dataset was collected by Elaf Abu Amrieh, Thair Hamtini, and Ibrahim Aljarah. Dataset aggregates are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Each dot represents one record from a group’s grade band totals.</p><p><a href="https://github.com/AbdurRahman04/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance">GitHub repository</a></p></footer>
+</main>
+<script id="source" type="application/json">{"groups":[["Arabic","F","Bad","Above-7",5,108,4,0,1],["Arabic","F","Bad","Under-7",4,162,0,4,0],["Arabic","F","Good","Under-7",7,501,0,1,6],["Arabic","M","Bad","Above-7",11,249,9,2,0],["Arabic","M","Bad","Under-7",9,430,1,5,3],["Arabic","M","Good","Above-7",7,74,3,4,0],["Arabic","M","Good","Under-7",16,1043,0,7,9],["Biology","F","Good","Above-7",4,197,2,2,0],["Biology","F","Good","Under-7",6,481,0,0,6],["Biology","M","Bad","Above-7",2,5,2,0,0],["Biology","M","Bad","Under-7",4,268,0,4,0],["Biology","M","Good","Above-7",2,74,0,2,0],["Biology","M","Good","Under-7",12,997,0,2,10],["Chemistry","F","Bad","Above-7",4,31,4,0,0],["Chemistry","F","Good","Under-7",8,538,0,0,8],["Chemistry","M","Bad","Above-7",2,21,2,0,0],["Chemistry","M","Good","Above-7",6,472,2,4,0],["Chemistry","M","Good","Under-7",4,320,0,2,2],["English","F","Bad","Above-7",3,64,1,2,0],["English","F","Bad","Under-7",3,204,0,2,1],["English","F","Good","Above-7",1,21,1,0,0],["English","F","Good","Under-7",12,868,0,2,10],["English","M","Bad","Above-7",11,298,6,5,0],["English","M","Bad","Under-7",2,64,0,1,1],["English","M","Good","Above-7",4,88,2,2,0],["English","M","Good","Under-7",9,671,0,4,5],["French","F","Bad","Above-7",2,110,0,2,0],["French","F","Bad","Under-7",4,225,0,1,3],["French","F","Good","Above-7",2,110,0,2,0],["French","F","Good","Under-7",22,1033,0,13,9],["French","M","Bad","Above-7",6,140,6,0,0],["French","M","Bad","Under-7",8,307,0,7,1],["French","M","Good","Above-7",11,242,10,1,0],["French","M","Good","Under-7",10,472,0,3,7],["Geology","F","Bad","Under-7",2,105,0,2,0],["Geology","F","Good","Above-7",4,198,0,4,0],["Geology","F","Good","Under-7",4,341,0,0,4],["Geology","M","Bad","Under-7",4,347,0,2,2],["Geology","M","Good","Above-7",2,151,0,2,0],["Geology","M","Good","Under-7",8,642,0,8,0],["History","F","Bad","Above-7",2,65,2,0,0],["History","F","Good","Above-7",1,21,0,1,0],["History","F","Good","Under-7",5,314,0,4,1],["History","M","Bad","Above-7",2,71,1,1,0],["History","M","Good","Above-7",4,280,0,4,0],["History","M","Good","Under-7",5,337,0,2,3],["IT","F","Bad","Above-7",5,125,3,2,0],["IT","F","Bad","Under-7",7,212,1,5,1],["IT","F","Good","Above-7",6,249,3,3,0],["IT","F","Good","Under-7",14,627,0,8,6],["IT","M","Bad","Above-7",19,283,15,4,0],["IT","M","Bad","Under-7",13,473,4,7,2],["IT","M","Good","Above-7",15,206,11,3,1],["IT","M","Good","Under-7",16,771,1,10,5],["Math","F","Bad","Above-7",2,149,0,1,1],["Math","F","Bad","Under-7",1,80,0,0,1],["Math","F","Good","Under-7",2,39,0,2,0],["Math","M","Bad","Above-7",4,159,2,2,0],["Math","M","Bad","Under-7",3,89,2,0,1],["Math","M","Good","Above-7",4,113,3,0,1],["Math","M","Good","Under-7",5,162,0,3,2],["Quran","F","Bad","Above-7",1,70,1,0,0],["Quran","F","Bad","Under-7",5,330,0,3,2],["Quran","F","Good","Under-7",3,240,0,0,3],["Quran","M","Bad","Above-7",4,52,4,0,0],["Quran","M","Bad","Under-7",2,170,0,2,0],["Quran","M","Good","Above-7",2,39,1,1,0],["Quran","M","Good","Under-7",5,300,0,2,3],["Science","F","Bad","Above-7",2,91,2,0,0],["Science","F","Bad","Under-7",6,239,0,5,1],["Science","F","Good","Above-7",2,104,0,2,0],["Science","F","Good","Under-7",13,912,0,2,11],["Science","M","Bad","Above-7",8,164,7,1,0],["Science","M","Bad","Under-7",2,144,0,1,1],["Science","M","Good","Above-7",11,558,1,10,0],["Science","M","Good","Under-7",7,469,0,4,3],["Spanish","F","Good","Under-7",1,87,0,1,0],["Spanish","M","Bad","Above-7",6,117,4,2,0],["Spanish","M","Bad","Under-7",8,433,1,5,2],["Spanish","M","Good","Above-7",2,14,2,0,0],["Spanish","M","Good","Under-7",8,422,1,4,3]],"subjects":["Arabic","Biology","Chemistry","English","French","Geology","History","IT","Math","Quran","Science","Spanish"]}</script>
+<script>
+"use strict";
+const {groups,subjects}=JSON.parse(document.getElementById("source").textContent);
+const el=name=>document.getElementById(name);
+const fmt=new Intl.NumberFormat("en",{maximumFractionDigits:1,minimumFractionDigits:1});
+const categories={1:["F","M"],2:["Good","Bad"],3:["Under-7","Above-7"]};
+const labels={F:"Female",M:"Male","Under-7":"Under 7 days","Above-7":"Above 7 days",Good:"Good satisfaction",Bad:"Bad satisfaction"};
+const comparisonNames={1:"recorded gender",2:"parent satisfaction",3:"absence category"};
+const bands=["Low","Middle","High"];
+let timer=null;
+el("subject").add(new Option("All subjects",""));
+for(const subject of subjects)el("subject").add(new Option(subject,subject));
+el("seek").max=subjects.length;
+
+function summarize(rows){
+  return rows.reduce((total,row)=>{
+    total.n+=row[4];total.raised+=row[5];
+    for(let i=0;i<3;i++)total.bands[i]+=row[6+i];
+    return total;
+  },{n:0,raised:0,bands:[0,0,0]});
+}
+function labelFor(key){return labels[key]??key;}
+
+function drawGroup(id,name,summary){
+  const count=summary.n;
+  const mean=count>=5?summary.raised/count:null;
+  const gradeMax=mean===null?0:mean;
+  const empty=count===0?"No records match these filters.":"Fewer than five records. Group details are hidden.";
+  const dotColors=["low","middle","high"];
+  const dots=mean===null?`<span class="empty">${empty}</span>`:summary.bands.map((n,i)=>`<span class="dot ${dotColors[i]}"></span>`.repeat(n)).join("");
+  const keys=mean===null?"":summary.bands.map((n,i)=>`<span><i class="${dotColors[i]}"></i>${bands[i]} <strong>${n}</strong> (${fmt.format(100*n/count)}%)</span>`).join("");
+  const description=mean===null?empty:bands.map((band,i)=>band+" "+summary.bands[i]).join(", ");
+  const group=el(id);
+  group.innerHTML=`<div class="group-head"><h3>${labelFor(name)}</h3><span>${count} records</span></div>
+    <div class="measure"><strong>${mean===null?"—":fmt.format(mean)}</strong><span class="measure-label">mean raised hands</span></div>
+    <div class="track" aria-hidden="true"><div class="fill"></div></div><div class="axis" aria-hidden="true"><span>0</span><span>100</span></div>
+    <div class="grade-title">Grade bands</div><div class="grade" role="img" aria-label="${description}">${dots}</div>
+    <div class="key" aria-hidden="true">${keys}</div>`;
+  const fill=group.querySelector(".fill");
+  fill.style.width=(group.previousMean??0)+"%";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=gradeMax+"%";}));
+  group.previousMean=gradeMax;
+  return mean;
+}
+function render(){
+  const subject=el("subject").value, comparison=Number(el("comparison").value);
+  const gender=el("gender").value,satisfaction=el("satisfaction").value;
+  const cohort=groups.filter(row=>(!subject||row[0]===subject)&&(!gender||row[1]===gender)&&(!satisfaction||row[2]===satisfaction));
+  const levels=categories[comparison];
+  const selected=levels.map(group=>summarize(cohort.filter(row=>row[comparison]===group)));
+  const current=subject?subjects.indexOf(subject)+1:0;
+  const subjectText=subject||"All subjects";
+  el("seek").value=current;el("seek").setAttribute("aria-valuetext",subjectText);
+  el("seekLabel").textContent=subjectText;
+  el("next").disabled=current===subjects.length;
+  el("comparisonTitle").textContent=subjectText+" by "+comparisonNames[comparison];
+  const count=selected[0].n+selected[1].n;
+  el("cohortCount").textContent=count+" of 480 recorded students";
+  const averages=levels.map((group,i)=>drawGroup("group"+i,group,selected[i]));
+  const enough=averages.every(x=>x!==null);
+  if(enough){
+    const difference=averages[0]-averages[1];
+    el("difference").textContent="Difference in mean participation · "+labelFor(levels[0])+" minus "+labelFor(levels[1])+" · "+(difference>0?"+":"")+fmt.format(difference)+" raised hands.";
+  }else{
+    el("difference").textContent="Choose filters with at least five records in each group to compare their means.";
+  }
+}
+function stop(){
+  clearInterval(timer);timer=null;el("play").textContent="Replay subjects";
+}
+function move(index){
+  el("subject").value=subjects[index-1]??"";
+  render();
+  if(index===subjects.length)stop();
+}
+el("play").addEventListener("click",()=>{
+  if(timer!==null){stop();return;}
+  const index=Number(el("seek").value);
+  if(index===0||index===subjects.length)move(1);
+  el("play").textContent="Pause";
+  timer=setInterval(()=>move(Number(el("seek").value)+1),740);
+});
+el("reset").addEventListener("click",()=>{stop();move(0);});
+el("next").addEventListener("click",()=>{stop();move(Number(el("seek").value)+1);});
+el("seek").addEventListener("input",()=>{stop();move(Number(el("seek").value));});
+for(const name of ["subject","gender","satisfaction","comparison"]){
+  el(name).addEventListener("change",()=>{
+    stop();
+    if(name==="comparison"){
+      if(el(name).value==="1")el("gender").value="";
+      if(el(name).value==="2")el("satisfaction").value="";
+    }
+    if(name==="gender"&&el("gender").value&&el("comparison").value==="1")el("comparison").value="3";
+    if(name==="satisfaction"&&el("satisfaction").value&&el("comparison").value==="2")el("comparison").value="3";
+    render();
+  });
+}
+render();
+</script>
+</body>
+</html>

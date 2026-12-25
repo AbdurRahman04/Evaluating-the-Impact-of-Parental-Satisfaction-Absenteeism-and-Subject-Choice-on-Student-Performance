@@ -1,7 +1,25 @@
-# Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance 
- A Randomized Block Design is characterized by the division of subjects into subgroups, known as blocks, with the goal of minimizing variability within blocks compared to between blocks. In this design, one specific factor is of primary interest, while others are considered as nuisance factors. According to the Concise Encyclopedia of Statistics, treatments are randomly assigned to experimental units within each block, distinguishing between completely randomized block designs and incomplete randomized block designs based on whether all treatments appear in each block. 
-Gary (2010) describes the Randomized Complete Block Design (RCBD) as a design that involves the use of every treatment in every block, akin to a two-way ANOVA without interaction. On the other hand, incomplete block designs involve the omission of certain treatments in some blocks, aiming to mitigate systematic errors. 
-Randomized Block Designs, as likened to stratified sampling by Prof. William M.K. Trochim, involve the grouping of samples into homogeneous blocks or strata to reduce variance or nuisance effects. This design allows for more efficient estimates of treatment effects within blocks, contributing to an overall more efficient estimate when pooled across blocks. 
-In the context of educational research, the project focuses on a Completely Randomized Block Design to assess the impact of Parental Satisfaction, Absenteeism, and Subject Choice on Student Performance, with Gender serving as a blocking factor. The study particularly explores the correlation between attendance (categorized as 'Under-7' and 'Above-7' days) and academic outcomes, acknowledging the critical role of absenteeism in shaping student learning and performance. 
-The extensive dataset covers various subjects and includes records of parental satisfaction levels. By examining these variables alongside absenteeism data, the research aims to uncover patterns that could inform educational strategies. The RCBD, known for its efficiency in controlling for variability, is chosen for its suitability in this study. 
-In summary, the study adopts a Randomized Complete Block Design to investigate the multifaceted influences of Parental Satisfaction, Absenteeism, and Subject Choice on Student Performance, with gender as a key blocking factor. The chosen design allows for a comprehensive analysis of the complex interplay of variables in an educational setting
+# Parental Satisfaction, Absenteeism, and Student Performance
+
+This project explores how classroom participation and recorded grade bands vary across parental satisfaction, attendance, and subjects in the 480-record xAPI student dataset.
+
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AbdurRahman04/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance/blob/main/Student_Performance_Analysis.ipynb)
+
+**[Open the interactive student outcomes explorer](https://abdurrahman04.github.io/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance/)**
+
+[![Animated preview of the subject replay](docs/student-outcomes-preview.gif)](https://abdurrahman04.github.io/Evaluating-the-Impact-of-Parental-Satisfaction-Absenteeism-and-Subject-Choice-on-Student-Performance/)
+
+| Resource | What you can do |
+| :--- | :--- |
+| [Original project report](Project%20experiment%20report.pdf) | Read the design, figures, and reported ANOVA. |
+| [Colab notebook](Student_Performance_Analysis.ipynb) | Download the original data, reproduce the ANOVA, and recreate the participation and grade summaries. |
+| [Dataset and analysis notes](data/README.md) | See the source, variable definitions, and the model used to match the project’s results. |
+
+## Reproduce the analysis
+
+Open the notebook in Colab and choose **Runtime → Run all**. For local use, open it with Jupyter and install pandas, NumPy, SciPy, and Matplotlib. A downloaded copy of the interactive page opens directly from `docs/index.html`.
+
+The report’s F statistics reproduce with recorded **raised hands** as the ANOVA response. The model adds parental satisfaction, absence category, topic, and recorded gender in that order. The explorer also shows the dataset’s separate **Low**, **Middle**, and **High** grade bands as descriptive counts and percentages. The data are observational, so the results describe associations.
+
+## Data citation
+
+Elaf Abu Amrieh, Thair Hamtini, and Ibrahim Aljarah collected the [Students’ Academic Performance Dataset](https://www.kaggle.com/datasets/aljarah/xAPI-Edu-Data) using Kalboard 360. See their [source study](https://doi.org/10.14257/ijdta.2016.9.8.13). The original dataset and the explorer’s derived group totals are attributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
